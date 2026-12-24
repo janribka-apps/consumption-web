@@ -1,6 +1,8 @@
 # Testing
 
-Two kinds of tests, kept apart. No snapshot tests. Scope and commands: `AGENTS.md`.
+Two kinds of tests, kept apart. No snapshot tests. Scope and commands: `CLAUDE.md`.
+Pick the kind by the change: logic and component behaviour → unit or component test; user flows across pages →
+e2e test.
 
 ## Unit and component tests (Vitest + Testing Library)
 
