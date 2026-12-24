@@ -15,11 +15,11 @@
   ],
   "repository": {
     "type": "git",
-    "url": "https://github.com/jr-consumption-tracker/consumption-web.git",
+    "url": "https://github.com/janribka-apps/consumption-web.git",
     "directory": "packages/schemas"
   },
   "bugs": {
-    "url": "https://github.com/jr-consumption-tracker/consumption-web/issues"
+    "url": "https://github.com/janribka-apps/consumption-web/issues"
   },
   "scripts": {
     "lint": "eslint . --max-warnings 0",
