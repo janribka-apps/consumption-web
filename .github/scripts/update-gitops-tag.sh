@@ -9,7 +9,7 @@ TAG="${1:?image tag is required}"
 KUSTOMIZATION="apps/web/overlays/dev/kustomization.yaml"
 WORKDIR="$(mktemp -d)"
 
-git clone --quiet "https://x-access-token:${GITOPS_REPO_TOKEN}@github.com/jr-consumption-tracker/consumption-gitops.git" "$WORKDIR"
+git clone --quiet "https://x-access-token:${GITOPS_REPO_TOKEN}@github.com/janribka-apps/consumption-gitops.git" "$WORKDIR"
 cd "$WORKDIR"
 git config user.name "github-actions[bot]"
 git config user.email "github-actions[bot]@users.noreply.github.com"
