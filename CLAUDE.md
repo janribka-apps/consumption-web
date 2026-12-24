@@ -30,19 +30,12 @@ Vitest + Testing Library, Playwright (e2e). Architecture: Feature-Sliced Design.
 
 ## Branches, PRs and labels
 
-- Branch from `main` as `<type>/<short-name>`, with a type prefix: `feat/`, `fix/`, `chore/`, `docs/`, `refactor/`,
-  `test/`, `ci/`, `perf/`, `build/`.
-- PR title in Conventional Commits: `<type>(<optional scope>): <summary>`, type one of `feat`, `fix`, `docs`, `test`,
-  `ci`, `refactor`, `perf`, `chore`, `revert`, `build`; `!` before `:` marks a breaking change. PRs are squash-merged,
-  so the title becomes the commit on `main`.
-- Issue title: a plain sentence that describes the problem or task, without a type or area prefix (the labels carry
-  them).
-- Every PR and issue gets one `typ:` and one `oblast:` label; set them when you create it
-  (`gh pr create --label ...`, `gh issue create --label ...`):
-  - `typ:` from the type: `feat`, `perf` → `typ:funkce`; `fix`, `revert` → `typ:chyba`; `refactor`, `chore` →
-    `typ:uklid`; `docs`, `test`, `ci`, `build` → `typ:ukol`; `typ:diskuze` only for discussion issues.
-  - `oblast:`: `oblast:web`, or `oblast:admin` for the admin interface.
-- [.github/workflows/pr-checks.yml](.github/workflows/pr-checks.yml) checks the title, sets the `typ:` label that
+Branch prefixes, PR and issue titles and the `typ:` labels follow my global rules (`~/.claude/CLAUDE.md`, section
+"Branches, PRs, issues and labels"). If they are not loaded (another machine), read them from
+`gh api repos/janribka-apps/claude-config/contents/CLAUDE.md -H "Accept: application/vnd.github.raw"`. This repo adds:
+
+- `oblast:` labels: `oblast:web` (default), `oblast:admin` for the admin interface.
+- [.github/workflows/pr-checks.yml](.github/workflows/pr-checks.yml) checks the PR title, sets the `typ:` label that
   matches it (and `oblast:web` if no `oblast:` label is set) and fails if a label is missing.
 
 ## Test scope of this repo (takes precedence over the global test rules)
