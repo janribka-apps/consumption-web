@@ -93,6 +93,21 @@ jobs:
           cache-from: type=gha
           cache-to: type=gha,mode=max
 
+      # Same restrictions as the pod in consumption-gitops (read-only root, user 101)
+      - name: Smoke test runtime config
+        run: |
+          docker run -d --name web-smoke -p 8080:8080 --read-only --user 101:101 \
+            --tmpfs /var/cache/nginx:uid=101,gid=101 --tmpfs /var/run:uid=101,gid=101 \
+            -e API_BASE_URL=/api -e ENABLE_DEVTOOLS=true consumption-web:test
+          for _ in $(seq 1 20); do curl -fsS http://localhost:8080/healthz >/dev/null && break; sleep 1; done
+          if ! curl -fsS -D - http://localhost:8080/config.js > config-response.txt \
+            || ! grep -qi '^cache-control: no-store' config-response.txt \
+            || ! grep -q 'apiBaseUrl: "/api", enableDevtools: true' config-response.txt; then
+            cat config-response.txt; docker logs web-smoke; exit 1
+          fi
+          cat config-response.txt
+          docker rm -f web-smoke
+
       - name: Scan image na zranitelnosti (Trivy)
         uses: aquasecurity/trivy-action@v0.36.0
         with:
@@ -128,11 +143,9 @@ jobs:
           if [[ "${{ github.ref }}" == refs/tags/v* ]]; then
             echo "environment=prod" >> "$GITHUB_OUTPUT"
             echo "image_tag=${{ github.ref_name }}" >> "$GITHUB_OUTPUT"
-            echo "devtools=false" >> "$GITHUB_OUTPUT"
           else
             echo "environment=dev" >> "$GITHUB_OUTPUT"
             echo "image_tag=dev-${{ github.sha }}" >> "$GITHUB_OUTPUT"
-            echo "devtools=true" >> "$GITHUB_OUTPUT"
           fi
           echo "image=ghcr.io/${{ github.repository }}" >> "$GITHUB_OUTPUT"
 
@@ -154,8 +167,6 @@ jobs:
           push: false
           load: true
           tags: ghcr.io/${{ github.repository }}:${{ steps.meta.outputs.image_tag }}
-          build-args: |
-            VITE_ENABLE_DEVTOOLS=${{ steps.meta.outputs.devtools }}
           cache-from: type=gha
           cache-to: type=gha,mode=max
 
