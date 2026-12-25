@@ -42,6 +42,9 @@ Branch prefixes, PR and issue titles and the `typ:` labels follow my global rule
 - `oblast:` labels: `oblast:web` (default), `oblast:admin` for the admin interface.
 - [.github/workflows/pr-checks.yml](.github/workflows/pr-checks.yml) checks the PR title, sets the `typ:` label that
   matches it (and `oblast:web` if no `oblast:` label is set) and fails if a label is missing.
+- The PR title also decides the release (semantic-release, [.releaserc.json](.releaserc.json)): `feat` → minor;
+  `fix`, `perf`, `refactor`, `build`, `revert`, `chore(deps)` → patch; `!` → major; `docs`, `test`, `ci` and other
+  `chore` → no release. Never create tags, releases or a changelog by hand. Release and deployment: [README.md](README.md).
 
 ## Test scope of this repo (takes precedence over the global test rules)
 

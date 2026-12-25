@@ -1,1 +1,44 @@
 # consumption-web
+
+## Vydávání verzí
+
+Verze vydává automaticky [semantic-release](https://semantic-release.gitbook.io/)
+(konfigurace [`.releaserc.json`](.releaserc.json)) při každém merge do `main` — žádný
+ruční tag, žádný `CHANGELOG.md`. Changelog jsou
+[GitHub Releases](https://github.com/janribka-apps/consumption-web/releases).
+
+| Typ v názvu PR                                              | Nová verze                       |
+| ----------------------------------------------------------- | -------------------------------- |
+| `feat`                                                      | minor (0.1.0 → 0.2.0)            |
+| `fix`, `perf`, `refactor`, `build`, `revert`, `chore(deps)` | patch (0.1.0 → 0.1.1)            |
+| `!` před dvojtečkou (např. `feat!: ...`)                    | major (0.1.0 → 1.0.0)            |
+| `docs`, `test`, `ci`, ostatní `chore`                       | žádná — bez image a bez nasazení |
+
+Postup v CI (`ci.yml`, job `Release & Push Image`): dry run semantic-release zjistí další
+verzi → build image → Trivy scan → push
+`ghcr.io/janribka-apps/consumption-web:vX.Y.Z-<sha7>` → teprve potom tag `vX.Y.Z`
+a GitHub Release → nasazení do dev. Když build nebo scan selže, verze nevznikne.
+
+Verze semantic-release a jeho pluginů (včetně všech závislostí) jsou připnuté v
+[`.github/release/package-lock.json`](.github/release/package-lock.json); CI je instaluje
+přes `npm ci`. Aktualizace: v `.github/release` spusť
+`npm install --ignore-scripts <balíček>@<verze>` a commitni `package.json` i lockfile.
+
+## Nasazování
+
+Image se staví jednou a stejný image jde do všech prostředí. Konfigurace prostředí
+(`API_BASE_URL`, `ENABLE_DEVTOOLS`) se čte až za běhu z `/config.js`, který kontejner
+vygeneruje při startu z ConfigMapy `web-env` v gitops overlayi
+([`docker/prod/40-runtime-config.sh`](docker/prod/40-runtime-config.sh)).
+
+- **Dev:** automaticky po každé nové verzi (CI volá workflow `deploy.yml`).
+- **Ručně a rollback:** Actions → **Deploy** → Run workflow → prostředí a verze (např.
+  `v0.1.1`). Starší verze = rollback. Z terminálu:
+  `gh workflow run deploy.yml -f environment=dev -f version=v0.1.1`.
+- Workflow ověří, že verze i její image existují, a zapíše tag image do
+  `apps/web/overlays/<prostředí>/kustomization.yaml` v `consumption-gitops`; ArgoCD ho
+  do pár minut nasadí. Každé nasazení je vidět v GitHubu v záložce **Deployments**
+  (GitHub Environments). Záznam znamená "zapsáno do gitops", ne "běží" — GitHub na
+  ArgoCD nedosáhne, stav ověříš v ArgoCD.
+- **Prod:** zatím neexistuje; volba `prod` přibude spolu s `overlays/prod/` v
+  `consumption-gitops`.
