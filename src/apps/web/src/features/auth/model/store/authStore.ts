@@ -68,7 +68,11 @@ export const useAuthStore = create<AuthState>()(
         partialize: (state) => ({ session: state.session }),
       },
     ),
-    { enabled: import.meta.env.VITE_ENABLE_DEVTOOLS === "true" },
+    {
+      enabled:
+        window.__APP_CONFIG__?.enableDevtools ??
+        import.meta.env.VITE_ENABLE_DEVTOOLS === "true",
+    },
   ),
 );
 

@@ -11,6 +11,11 @@ Web app for tracking consumption. pnpm + Turborepo monorepo in `src/`: the app i
 Stack: Tailwind 4 + HeroUI, TanStack Router / Query / Form, Zustand, Zod, i18next (`public/locales/{cs,en}`),
 Vitest + Testing Library, Playwright (e2e). Architecture: Feature-Sliced Design. Node 24 ([src/.nvmrc](src/.nvmrc)).
 
+Per-environment config (API base URL, devtools) is read at runtime from `window.__APP_CONFIG__`, which
+`/config.js` sets; the container generates it at start from env vars
+([docker/prod/40-runtime-config.sh](docker/prod/40-runtime-config.sh), values in the gitops overlay). `import.meta.env` is
+only the fallback for local dev and tests. Do not add build args for values that differ between environments.
+
 ### Commands (run in `src/`)
 
 - `pnpm lint` (zero warnings), `pnpm check-types`, `pnpm build`
