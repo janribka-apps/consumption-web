@@ -13,14 +13,15 @@ jobs:
 
     steps:
       - name: Checkout kódu
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
       - name: Nastavení pnpm
-        uses: pnpm/action-setup@v2
+        uses: pnpm/action-setup@v6
         with:
-          version: 10.33.0
+          # v4+ fails if this differs from packageManager, so read the version from there
+          package_json_file: src/package.json
 
       - name: Nastavení Node.js
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v7
         with:
           node-version-file: .nvmrc
           cache: "pnpm"
