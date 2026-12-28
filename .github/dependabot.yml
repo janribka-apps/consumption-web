@@ -1,21 +1,45 @@
 version: 2
+
+# Version updates (security updates use the same settings once they are enabled in the repo settings).
+# Titles must pass the PR title check: "chore(deps)" for runtime dependencies (semantic-release: patch),
+# "chore(deps-dev)" for dev dependencies and "ci(deps)" for CI tooling (no release). Labels are set here because
+# Dependabot PRs get a read-only token, so the PR check can't add them.
 updates:
-  # Enable version updates for npm
+  # pnpm workspace (package.json and pnpm-lock.yaml in /src)
   - package-ecosystem: npm
-    # Look for `package.json` and `lock` files in the `root` directory
     directory: /src
     schedule:
       interval: quarterly
     # https://stackoverflow.com/questions/64047526/how-to-get-dependabot-to-trigger-for-security-updates-only
     open-pull-requests-limit: 3
-    labels:
-      - dependencies
-      - security
+    commit-message:
+      prefix: chore
+      include: scope
+    labels: [typ:uklid, oblast:web]
+
+  - package-ecosystem: docker
+    directory: /docker
+    schedule:
+      interval: quarterly
+    commit-message:
+      prefix: chore
+      include: scope
+    labels: [typ:uklid, oblast:web]
+
+  - package-ecosystem: npm
+    directory: /.github/release
+    schedule:
+      interval: quarterly
+    commit-message:
+      prefix: ci
+      include: scope
+    labels: [typ:ukol, oblast:web]
 
   - package-ecosystem: github-actions
     directory: /
     schedule:
       interval: quarterly
-    labels:
-      - dependencies
-      - github-actions
+    commit-message:
+      prefix: ci
+      include: scope
+    labels: [typ:ukol, oblast:web]
