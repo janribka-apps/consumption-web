@@ -1,21 +1,50 @@
 version: 2
+
+# Security updates only: open-pull-requests-limit: 0 turns version updates off for every ecosystem; security
+# update PRs have their own fixed limit and still use the labels and commit-message settings below (they are
+# switched on in the repo settings). schedule.interval is required by the file format but has no effect here.
+# Titles must pass the PR title check: "chore(deps)" for runtime dependencies (semantic-release: patch),
+# "chore(deps-dev)" for dev dependencies and "ci(deps)" for CI tooling (no release). Labels are set here because
+# Dependabot PRs get a read-only token, so the PR check can't add them.
 updates:
-  # Enable version updates for npm
+  # pnpm workspace (package.json and pnpm-lock.yaml in /src)
   - package-ecosystem: npm
-    # Look for `package.json` and `lock` files in the `root` directory
     directory: /src
     schedule:
       interval: quarterly
-    # https://stackoverflow.com/questions/64047526/how-to-get-dependabot-to-trigger-for-security-updates-only
-    open-pull-requests-limit: 3
-    labels:
-      - dependencies
-      - security
+    open-pull-requests-limit: 0
+    commit-message:
+      prefix: chore
+      include: scope
+    labels: [typ:uklid, oblast:web]
+
+  - package-ecosystem: docker
+    directory: /docker
+    schedule:
+      interval: quarterly
+    open-pull-requests-limit: 0
+    commit-message:
+      prefix: chore
+      include: scope
+    labels: [typ:uklid, oblast:web]
+
+  # release tooling (semantic-release)
+  - package-ecosystem: npm
+    directory: /.github/release
+    schedule:
+      interval: quarterly
+    open-pull-requests-limit: 0
+    commit-message:
+      prefix: ci
+      include: scope
+    labels: [typ:ukol, oblast:web]
 
   - package-ecosystem: github-actions
     directory: /
     schedule:
       interval: quarterly
-    labels:
-      - dependencies
-      - github-actions
+    open-pull-requests-limit: 0
+    commit-message:
+      prefix: ci
+      include: scope
+    labels: [typ:ukol, oblast:web]
