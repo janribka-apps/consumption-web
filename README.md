@@ -1,5 +1,23 @@
 # consumption-web
 
+## Lokální vývoj
+
+Verze Node.js je jen v [`.nvmrc`](.nvmrc) (major verze, teď `26`). Podle ní se řídí CI
+(`setup-node`) i build image (build arg `NODE_VERSION`). Výchozí `ARG NODE_VERSION` v
+[`docker/Dockerfile`](docker/Dockerfile) a `engines.node` v [`src/package.json`](src/package.json)
+a [`.github/release/package.json`](.github/release/package.json) s ní musí souhlasit; když se
+rozejdou, CI selže (krok „Node version matches .nvmrc“).
+
+- Správnou verzi přepne `nvm use` nebo `fnm use` v kořeni repa (nebo v `src/`).
+- pnpm v `src/` s jinou major verzí Node skončí chybou `ERR_PNPM_UNSUPPORTED_ENGINE`
+  (`engineStrict` v `src/pnpm-workspace.yaml`), `npm` v `.github/release` chybou `EBADENGINE`
+  (`engine-strict` v `.github/release/.npmrc`).
+- Node 25+ už nemá corepack. Verzi pnpm určuje `packageManager` v `src/package.json`; nainstaluj
+  ji přes `npm install -g corepack && corepack enable`.
+- Příkazy (lint, testy, build, e2e) jsou v [CLAUDE.md](CLAUDE.md).
+
+Nová verze Node: změň `.nvmrc`, `ARG NODE_VERSION` v `docker/Dockerfile` a oba `engines.node`.
+
 ## Vydávání verzí
 
 Verze vydává automaticky [semantic-release](https://semantic-release.gitbook.io/)

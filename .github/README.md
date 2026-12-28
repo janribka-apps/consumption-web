@@ -39,7 +39,7 @@ Frontend monorepo containing both the public web application and admin interface
 
 - Docker & Docker Compose
 - Git
-- Node.js 18+ (for frontend)
+- Node.js 26 for the frontend (version in `.nvmrc` of consumption-web)
 - Composer (for backend, runs in Docker)
 
 ### Quick Start

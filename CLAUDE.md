@@ -9,7 +9,7 @@ Web app for tracking consumption. pnpm + Turborepo monorepo in `src/`: the app i
 (React 19, TypeScript, Vite, React Compiler), shared packages in `src/packages/*`.
 
 Stack: Tailwind 4 + HeroUI, TanStack Router / Query / Form, Zustand, Zod, i18next (`public/locales/{cs,en}`),
-Vitest + Testing Library, Playwright (e2e). Architecture: Feature-Sliced Design. Node 24 ([src/.nvmrc](src/.nvmrc)).
+Vitest + Testing Library, Playwright (e2e). Architecture: Feature-Sliced Design. Node 26 ([.nvmrc](.nvmrc), the only source of the version; see README "Lokální vývoj").
 
 Per-environment config (API base URL, devtools) is read at runtime from `window.__APP_CONFIG__`, which
 `/config.js` sets; the container generates it at start from env vars
