@@ -16,13 +16,27 @@ jobs:
     steps:
       - uses: actions/checkout@v6
 
+      # .nvmrc is the only source of the Node version; the other places must match it.
+      - name: Node version matches .nvmrc
+        working-directory: .
+        run: |
+          node_major=$(tr -d '[:space:]' < .nvmrc)
+          fail=0
+          check() { # file, actual, expected
+            if [ "$2" != "$3" ]; then echo "::error file=$1::Node version '$2', expected '$3' (from .nvmrc)"; fail=1; fi
+          }
+          check docker/Dockerfile "$(sed -n 's/^ARG NODE_VERSION=//p' docker/Dockerfile)" "$node_major"
+          check src/package.json "$(jq -r .engines.node src/package.json)" ">=$node_major <$((node_major + 1))"
+          check .github/release/package.json "$(jq -r .engines.node .github/release/package.json)" ">=$node_major <$((node_major + 1))"
+          exit "$fail"
+
       - uses: pnpm/action-setup@v5
         with:
           package_json_file: src/package.json
 
       - uses: actions/setup-node@v6
         with:
-          node-version-file: src/.nvmrc
+          node-version-file: .nvmrc
           cache: "pnpm"
           cache-dependency-path: src/pnpm-lock.yaml
 
@@ -49,7 +63,7 @@ jobs:
 
       - uses: actions/setup-node@v6
         with:
-          node-version-file: src/.nvmrc
+          node-version-file: .nvmrc
           cache: "pnpm"
           cache-dependency-path: src/pnpm-lock.yaml
 
@@ -81,11 +95,16 @@ jobs:
       - name: Set up Docker Buildx
         uses: docker/setup-buildx-action@v3
 
+      - name: Node version from .nvmrc
+        id: node
+        run: echo "version=$(tr -d '[:space:]' < .nvmrc)" >> "$GITHUB_OUTPUT"
+
       - name: Test build produkčního image
         uses: docker/build-push-action@v5
         with:
           context: .
           file: docker/Dockerfile
+          build-args: NODE_VERSION=${{ steps.node.outputs.version }}
           push: false
           load: true
           tags: consumption-web:test
@@ -144,7 +163,7 @@ jobs:
 
       - uses: actions/setup-node@v6
         with:
-          node-version: 26
+          node-version-file: .nvmrc
           cache: npm
           cache-dependency-path: .github/release/package-lock.json
 
@@ -178,12 +197,18 @@ jobs:
         if: steps.next.outputs.version != ''
         uses: docker/setup-buildx-action@v3
 
+      - name: Node version from .nvmrc
+        if: steps.next.outputs.version != ''
+        id: node
+        run: echo "version=$(tr -d '[:space:]' < .nvmrc)" >> "$GITHUB_OUTPUT"
+
       - name: Build image (lokálně, pro scan před pushem)
         if: steps.next.outputs.version != ''
         uses: docker/build-push-action@v5
         with:
           context: .
           file: docker/Dockerfile
+          build-args: NODE_VERSION=${{ steps.node.outputs.version }}
           push: false
           load: true
           tags: ${{ steps.meta.outputs.image }}

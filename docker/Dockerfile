@@ -1,8 +1,13 @@
 # syntax=docker/dockerfile:1
 
-FROM node:24-alpine AS build
+# Node major version: the source of truth is .nvmrc. CI passes it as a build arg; the default
+# here is for local builds and CI fails if it differs from .nvmrc.
+ARG NODE_VERSION=26
+
+FROM node:${NODE_VERSION}-alpine AS build
 WORKDIR /app
-RUN corepack enable
+# Node 25+ no longer bundles corepack; it installs the pnpm version from packageManager.
+RUN npm install -g corepack@0.37.0 && corepack enable
 
 COPY src/ .
 
