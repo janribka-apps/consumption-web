@@ -31,7 +31,7 @@
     "@repo/utils": "workspace:*",
     "@types/react": "catalog:",
     "eslint": "catalog:",
-    "i18next": "^26.0.8"
+    "i18next": "^26.3.4"
   },
   "dependencies": {
     "@repo/schemas": "workspace:*",
@@ -45,7 +45,7 @@
     "@repo/eslint-config": "workspace:*",
     "@tanstack/react-form": "catalog:",
     "@tanstack/react-router": "catalog:",
-    "i18next": "^26.0.8",
+    "i18next": "^26.3.4",
     "react": "catalog:"
   }
 }
