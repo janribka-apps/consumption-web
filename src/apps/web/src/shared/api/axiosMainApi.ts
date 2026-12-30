@@ -140,6 +140,9 @@ axiosMainApi.interceptors.response.use(
       const refreshedSession = await refreshSession();
 
       if (refreshedSession) {
+        // The request interceptor adds the new token only when the header is missing
+        delete originalRequest.headers["Authorization"];
+
         return axiosMainApi(originalRequest);
       }
 

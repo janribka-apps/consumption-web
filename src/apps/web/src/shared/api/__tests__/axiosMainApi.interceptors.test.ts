@@ -148,6 +148,31 @@ describe("axiosMainApi interceptors", () => {
       expect(setAccessToken).toHaveBeenCalledWith("token-2");
     },
   );
+
+  it("testRetryAfterRefreshSendsNewToken", async () => {
+    const session = { email: "user@example.com", accessToken: "token-1" };
+    setAccessToken.mockImplementation((accessToken: string) => {
+      session.accessToken = accessToken;
+    });
+    mockedGetState.mockReturnValue({ session, logout, setAccessToken });
+    mockedAxiosGet.mockResolvedValue({
+      status: 200,
+      data: { email: "user@example.com", accessToken: "token-2" },
+      headers: {},
+    });
+    const sentTokens: unknown[] = [];
+    const { axiosMainApi } = await loadApi(async (config) => {
+      const token = config.headers.get("Authorization");
+      sentTokens.push(token);
+      if (token === "Bearer token-2") return okResponse(config);
+      throw errorResponse(config, 403);
+    });
+
+    await expect(axiosMainApi.get("/items")).resolves.toBeDefined();
+
+    expect(sentTokens).toEqual(["Bearer token-1", "Bearer token-2"]);
+  });
+
   it("testAbsoluteUrlRequestGetsNoAuthorizationOrCsrfHeaders", async () => {
     const adapter = vi.fn(async (config: InternalAxiosRequestConfig) =>
       okResponse(config),
