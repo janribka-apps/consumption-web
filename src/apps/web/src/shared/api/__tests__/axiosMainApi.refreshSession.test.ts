@@ -33,7 +33,10 @@ const buildSession = (accessToken: string): AuthSession => ({
 });
 
 // The backend sends the current CSRF token as headers on every response.
-const csrfHeaders = { csrf_name: "X-CSRF", csrf_value: "csrf-token-1" };
+const csrfHeaders = {
+  "x-csrf-name": "csrf",
+  "x-csrf-value": "csrf-token-1",
+};
 
 describe("refreshSession", () => {
   let setAccessToken: Mock;
@@ -160,8 +163,8 @@ describe("refreshSession", () => {
       },
     );
 
-    expect(sentHeaders["csrf_name"]).toBe(csrfHeaders.csrf_name);
-    expect(sentHeaders["csrf_value"]).toBe(csrfHeaders.csrf_value);
+    expect(sentHeaders["X-CSRF-Name"]).toBe(csrfHeaders["x-csrf-name"]);
+    expect(sentHeaders["X-CSRF-Value"]).toBe(csrfHeaders["x-csrf-value"]);
   });
 
   it("testRefreshSessionNonOkResponseCallsLogout", async () => {

@@ -101,13 +101,17 @@ describe("axiosMainApi interceptors", () => {
         okResponse(config),
       );
       const { axiosMainApi, captureCsrfToken } = await loadApi(adapter);
-      captureCsrfToken({ csrf_name: "X-CSRF", csrf_value: "csrf-1" });
+      captureCsrfToken({ "x-csrf-name": "csrf", "x-csrf-value": "csrf-1" });
 
       await axiosMainApi.request({ url: "/items", method });
 
       const headers = adapter.mock.calls[0][0].headers;
-      expect(headers.get("csrf_name")).toBe(expectedSent ? "X-CSRF" : undefined);
-      expect(headers.get("csrf_value")).toBe(expectedSent ? "csrf-1" : undefined);
+      expect(headers.get("X-CSRF-Name")).toBe(
+        expectedSent ? "csrf" : undefined,
+      );
+      expect(headers.get("X-CSRF-Value")).toBe(
+        expectedSent ? "csrf-1" : undefined,
+      );
     },
   );
 
@@ -173,18 +177,42 @@ describe("axiosMainApi interceptors", () => {
     expect(sentTokens).toEqual(["Bearer token-1", "Bearer token-2"]);
   });
 
+  it("testForbiddenWithoutSessionRetriesWithNewCsrfToken", async () => {
+    mockedGetState.mockReturnValue({ session: null, logout, setAccessToken });
+    const sentTokens: unknown[] = [];
+    const { axiosMainApi } = await loadApi(async (config) => {
+      const token = config.headers.get("X-CSRF-Value");
+      sentTokens.push(token);
+      if (token === "csrf-1") return okResponse(config);
+      const error = errorResponse(config, 403);
+      error.response!.headers = {
+        "x-csrf-name": "csrf",
+        "x-csrf-value": "csrf-1",
+      };
+      throw error;
+    });
+
+    await expect(
+      axiosMainApi.post("/web/auth/login", {}),
+    ).resolves.toBeDefined();
+
+    expect(sentTokens).toEqual([undefined, "csrf-1"]);
+    expect(mockedAxiosGet).not.toHaveBeenCalled();
+    expect(logout).not.toHaveBeenCalled();
+  });
+
   it("testAbsoluteUrlRequestGetsNoAuthorizationOrCsrfHeaders", async () => {
     const adapter = vi.fn(async (config: InternalAxiosRequestConfig) =>
       okResponse(config),
     );
     const { axiosMainApi, captureCsrfToken } = await loadApi(adapter);
-    captureCsrfToken({ csrf_name: "X-CSRF", csrf_value: "csrf-1" });
+    captureCsrfToken({ "x-csrf-name": "csrf", "x-csrf-value": "csrf-1" });
 
     await axiosMainApi.post("https://other.example.com/collect", {});
 
     const config = adapter.mock.calls[0][0];
     expect(config.headers.get("Authorization")).toBeUndefined();
-    expect(config.headers.get("csrf_name")).toBeUndefined();
+    expect(config.headers.get("X-CSRF-Name")).toBeUndefined();
     expect(config.withCredentials).toBeFalsy();
   });
 
@@ -203,5 +231,4 @@ describe("axiosMainApi interceptors", () => {
       "secret-password",
     );
   });
-
 });
