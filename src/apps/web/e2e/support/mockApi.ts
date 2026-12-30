@@ -5,7 +5,10 @@ import type { Page, Request } from "@playwright/test";
 export { expect } from "@playwright/test";
 
 // The backend sends the current CSRF token as headers on every response (see axiosMainApi).
-export const csrfHeaders = { csrf_name: "X-CSRF", csrf_value: "e2e-csrf-token" };
+export const csrfHeaders = {
+  "X-CSRF-Name": "csrf",
+  "X-CSRF-Value": "e2e-csrf-token",
+};
 
 interface MockOptions {
   status?: number;

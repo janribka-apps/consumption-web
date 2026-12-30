@@ -26,8 +26,8 @@ const CSRF_MUTATING_METHODS = ["post", "put", "patch", "delete"];
 let csrfToken: { name: string; value: string } | null = null;
 
 export const captureCsrfToken = (headers: Record<string, unknown>) => {
-  const name = headers["csrf_name"];
-  const value = headers["csrf_value"];
+  const name = headers["x-csrf-name"];
+  const value = headers["x-csrf-value"];
 
   if (typeof name === "string" && typeof value === "string") {
     csrfToken = { name, value };
@@ -56,8 +56,8 @@ axiosMainApi.interceptors.request.use((config) => {
   const method = config.method?.toLowerCase();
 
   if (csrfToken && method && CSRF_MUTATING_METHODS.includes(method)) {
-    config.headers["csrf_name"] = csrfToken.name;
-    config.headers["csrf_value"] = csrfToken.value;
+    config.headers["X-CSRF-Name"] = csrfToken.name;
+    config.headers["X-CSRF-Value"] = csrfToken.value;
   }
 
   return config;
@@ -136,6 +136,12 @@ axiosMainApi.interceptors.response.use(
       !originalRequest.sent
     ) {
       originalRequest.sent = true;
+
+      // Without a session there is nothing to refresh: the CSRF token was missing
+      // or out of date, and this response has just brought a new one.
+      if (!useAuthStore.getState().session) {
+        return axiosMainApi(originalRequest);
+      }
 
       const refreshedSession = await refreshSession();
 
