@@ -5,7 +5,8 @@
   Access control is in `beforeLoad` of the group (`_private.tsx` redirects to `/prihlaseni` without a session).
   Router context provides `authentication`.
 - URL segments are Czech slugs (`/cenik`, `/prihlaseni`, `/registrace`, `/obnova-hesla`); folders are
-  `<slug>/index.tsx`, dynamic parts `$token.tsx`.
+  `<slug>/index.tsx`, dynamic parts `$id.tsx`.
+- Secret tokens (password reset, email verification) go after `#`, never in the path or query: the server logs both.
 - A route file is thin: `createFileRoute("/_group/slug/")({ component })`, where the component wraps the page in
   its layout (`PageLayout`, ...). Page content lives in `pages/` and is the page's **default export**.
 - Code splitting is automatic (`autoCodeSplitting: true`); do not add manual lazy loading.

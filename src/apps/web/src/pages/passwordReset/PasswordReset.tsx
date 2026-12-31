@@ -2,7 +2,6 @@ import { isAxiosError } from "axios";
 import { useTranslation } from "react-i18next";
 
 import { LoadingSpinner, PasswordResetForm } from "@repo/components";
-import { useParams } from "@tanstack/react-router";
 import { usePasswordResetForm } from "@web/features/passwordReset/model/hooks/usePasswordResetForm";
 import { useVerifyPasswordResetToken } from "@web/features/passwordReset/model/hooks/useVerifyPasswordResetToken";
 import { AuthAlertBlock } from "@web/shared/ui/AuthAlertBlock/AuthAlertBlock";
@@ -12,6 +11,10 @@ import type { ParseKeys } from "i18next";
 import type { ValidationErrorResponse } from "@web/shared/api/model/types/ValidationErrorResponse";
 
 type CommonKey = ParseKeys<"common">;
+
+interface PasswordResetProps {
+  token: string;
+}
 
 const verifyTokenApiErrorKey = (error: unknown): CommonKey => {
   if (!isAxiosError<ValidationErrorResponse>(error))
@@ -39,8 +42,7 @@ const passwordResetApiErrorKey = (error: unknown): CommonKey | undefined => {
   }
 };
 
-const PasswordReset = () => {
-  const { token } = useParams({ from: "/_passwordReset/obnova-hesla/$token" });
+const PasswordReset = ({ token }: PasswordResetProps) => {
   const {
     isPending: verifyTokenIsPending,
     isError: verifyTokenIsError,
@@ -74,7 +76,7 @@ const PasswordReset = () => {
         alertTitle={tPasswordReset("passwordReset.alertTitle")}
         description={tCommon(errorKey)}
         link={
-          <ButtonLink to="/overeni-emailu-zadost" replace className="w-full">
+          <ButtonLink to="/zapomenute-heslo" replace className="w-full">
             {tPasswordReset("passwordReset.resetPassword")}
           </ButtonLink>
         }

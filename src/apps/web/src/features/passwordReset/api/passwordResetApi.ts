@@ -14,13 +14,7 @@ export const passwordReset = async (
 };
 
 export const verifyToken = async (token: string): Promise<void> => {
-  await axiosMainApi.post<void>(
-    `${PASSWORD_RESET_API_BASE_PATH}/verifyToken`,
-    null,
-    {
-      params: {
-        token,
-      },
-    },
-  );
+  await axiosMainApi.post<void>(`${PASSWORD_RESET_API_BASE_PATH}/verifyToken`, {
+    token,
+  });
 };

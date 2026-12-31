@@ -29,8 +29,6 @@ import { Route as PasswordResetObnovaHeslaUspechIndexRouteImport } from './app/r
 import { Route as AuthRegistraceIndexRouteImport } from './app/routes/_auth/registrace/index'
 import { Route as AuthRegistraceUspechIndexRouteImport } from './app/routes/_auth/registrace-uspech/index'
 import { Route as AuthPrihlaseniIndexRouteImport } from './app/routes/_auth/prihlaseni/index'
-import { Route as VerifyEmailOvereniEmailuTokenRouteImport } from './app/routes/_verifyEmail/overeni-emailu/$token'
-import { Route as PasswordResetObnovaHeslaTokenRouteImport } from './app/routes/_passwordReset/obnova-hesla/$token'
 
 const VerifyEmailRoute = VerifyEmailRouteImport.update({
   id: '/_verifyEmail',
@@ -136,23 +134,9 @@ const AuthPrihlaseniIndexRoute = AuthPrihlaseniIndexRouteImport.update({
   path: '/prihlaseni/',
   getParentRoute: () => AuthRoute,
 } as any)
-const VerifyEmailOvereniEmailuTokenRoute =
-  VerifyEmailOvereniEmailuTokenRouteImport.update({
-    id: '/overeni-emailu/$token',
-    path: '/overeni-emailu/$token',
-    getParentRoute: () => VerifyEmailRoute,
-  } as any)
-const PasswordResetObnovaHeslaTokenRoute =
-  PasswordResetObnovaHeslaTokenRouteImport.update({
-    id: '/obnova-hesla/$token',
-    path: '/obnova-hesla/$token',
-    getParentRoute: () => PasswordResetRoute,
-  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof PublicIndexRoute
-  '/obnova-hesla/$token': typeof PasswordResetObnovaHeslaTokenRoute
-  '/overeni-emailu/$token': typeof VerifyEmailOvereniEmailuTokenRoute
   '/prihlaseni/': typeof AuthPrihlaseniIndexRoute
   '/registrace-uspech/': typeof AuthRegistraceUspechIndexRoute
   '/registrace/': typeof AuthRegistraceIndexRoute
@@ -170,8 +154,6 @@ export interface FileRoutesByFullPath {
 }
 export interface FileRoutesByTo {
   '/': typeof PublicIndexRoute
-  '/obnova-hesla/$token': typeof PasswordResetObnovaHeslaTokenRoute
-  '/overeni-emailu/$token': typeof VerifyEmailOvereniEmailuTokenRoute
   '/prihlaseni': typeof AuthPrihlaseniIndexRoute
   '/registrace-uspech': typeof AuthRegistraceUspechIndexRoute
   '/registrace': typeof AuthRegistraceIndexRoute
@@ -195,8 +177,6 @@ export interface FileRoutesById {
   '/_public': typeof PublicRouteWithChildren
   '/_verifyEmail': typeof VerifyEmailRouteWithChildren
   '/_public/': typeof PublicIndexRoute
-  '/_passwordReset/obnova-hesla/$token': typeof PasswordResetObnovaHeslaTokenRoute
-  '/_verifyEmail/overeni-emailu/$token': typeof VerifyEmailOvereniEmailuTokenRoute
   '/_auth/prihlaseni/': typeof AuthPrihlaseniIndexRoute
   '/_auth/registrace-uspech/': typeof AuthRegistraceUspechIndexRoute
   '/_auth/registrace/': typeof AuthRegistraceIndexRoute
@@ -216,8 +196,6 @@ export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
-    | '/obnova-hesla/$token'
-    | '/overeni-emailu/$token'
     | '/prihlaseni/'
     | '/registrace-uspech/'
     | '/registrace/'
@@ -235,8 +213,6 @@ export interface FileRouteTypes {
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
-    | '/obnova-hesla/$token'
-    | '/overeni-emailu/$token'
     | '/prihlaseni'
     | '/registrace-uspech'
     | '/registrace'
@@ -259,8 +235,6 @@ export interface FileRouteTypes {
     | '/_public'
     | '/_verifyEmail'
     | '/_public/'
-    | '/_passwordReset/obnova-hesla/$token'
-    | '/_verifyEmail/overeni-emailu/$token'
     | '/_auth/prihlaseni/'
     | '/_auth/registrace-uspech/'
     | '/_auth/registrace/'
@@ -427,20 +401,6 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthPrihlaseniIndexRouteImport
       parentRoute: typeof AuthRoute
     }
-    '/_verifyEmail/overeni-emailu/$token': {
-      id: '/_verifyEmail/overeni-emailu/$token'
-      path: '/overeni-emailu/$token'
-      fullPath: '/overeni-emailu/$token'
-      preLoaderRoute: typeof VerifyEmailOvereniEmailuTokenRouteImport
-      parentRoute: typeof VerifyEmailRoute
-    }
-    '/_passwordReset/obnova-hesla/$token': {
-      id: '/_passwordReset/obnova-hesla/$token'
-      path: '/obnova-hesla/$token'
-      fullPath: '/obnova-hesla/$token'
-      preLoaderRoute: typeof PasswordResetObnovaHeslaTokenRouteImport
-      parentRoute: typeof PasswordResetRoute
-    }
   }
 }
 
@@ -459,7 +419,6 @@ const AuthRouteChildren: AuthRouteChildren = {
 const AuthRouteWithChildren = AuthRoute._addFileChildren(AuthRouteChildren)
 
 interface PasswordResetRouteChildren {
-  PasswordResetObnovaHeslaTokenRoute: typeof PasswordResetObnovaHeslaTokenRoute
   PasswordResetObnovaHeslaUspechIndexRoute: typeof PasswordResetObnovaHeslaUspechIndexRoute
   PasswordResetObnovaHeslaIndexRoute: typeof PasswordResetObnovaHeslaIndexRoute
   PasswordResetZapomenuteHesloUspechIndexRoute: typeof PasswordResetZapomenuteHesloUspechIndexRoute
@@ -467,7 +426,6 @@ interface PasswordResetRouteChildren {
 }
 
 const PasswordResetRouteChildren: PasswordResetRouteChildren = {
-  PasswordResetObnovaHeslaTokenRoute: PasswordResetObnovaHeslaTokenRoute,
   PasswordResetObnovaHeslaUspechIndexRoute:
     PasswordResetObnovaHeslaUspechIndexRoute,
   PasswordResetObnovaHeslaIndexRoute: PasswordResetObnovaHeslaIndexRoute,
@@ -508,7 +466,6 @@ const PublicRouteWithChildren =
   PublicRoute._addFileChildren(PublicRouteChildren)
 
 interface VerifyEmailRouteChildren {
-  VerifyEmailOvereniEmailuTokenRoute: typeof VerifyEmailOvereniEmailuTokenRoute
   VerifyEmailOvereniEmailuUspechIndexRoute: typeof VerifyEmailOvereniEmailuUspechIndexRoute
   VerifyEmailOvereniEmailuZadostUspechIndexRoute: typeof VerifyEmailOvereniEmailuZadostUspechIndexRoute
   VerifyEmailOvereniEmailuZadostIndexRoute: typeof VerifyEmailOvereniEmailuZadostIndexRoute
@@ -516,7 +473,6 @@ interface VerifyEmailRouteChildren {
 }
 
 const VerifyEmailRouteChildren: VerifyEmailRouteChildren = {
-  VerifyEmailOvereniEmailuTokenRoute: VerifyEmailOvereniEmailuTokenRoute,
   VerifyEmailOvereniEmailuUspechIndexRoute:
     VerifyEmailOvereniEmailuUspechIndexRoute,
   VerifyEmailOvereniEmailuZadostUspechIndexRoute:
