@@ -37,6 +37,11 @@ verzi → build image → Trivy scan → push
 `ghcr.io/janribka-apps/consumption-web:vX.Y.Z-<sha7>` → teprve potom tag `vX.Y.Z`
 a GitHub Release → nasazení do dev. Když build nebo scan selže, verze nevznikne.
 
+Runtime image `nginx:1.30-alpine` je v `docker/Dockerfile` připnutý digestem. Dependabot jednou měsíčně
+otevře PR `chore(deps): bump nginx ...` s novým digestem (přestavěný image s opravami). Když CI projde,
+mergni ho: vznikne patch verze a nasadí se do dev. Přechod na novou stabilní větev nginx (1.32) je ruční PR.
+Build stage `node` se do image nedostane a jeho verzi určuje `.nvmrc`.
+
 Verze semantic-release a jeho pluginů (včetně všech závislostí) jsou připnuté v
 [`.github/release/package-lock.json`](.github/release/package-lock.json); CI je instaluje
 přes `npm ci`. Aktualizace: v `.github/release` spusť

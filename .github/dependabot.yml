@@ -3,6 +3,8 @@ version: 2
 # Security updates only: open-pull-requests-limit: 0 turns version updates off for every ecosystem; security
 # update PRs have their own fixed limit and still use the labels and commit-message settings below (they are
 # switched on in the repo settings). schedule.interval is required by the file format but has no effect here.
+# The one exception is the nginx base image (docker below): a monthly PR brings its rebuilds, and its merge
+# makes a release that is deployed to dev.
 # Titles must pass the PR title check: "chore(deps)" for runtime dependencies (semantic-release: patch),
 # "chore(deps-dev)" for dev dependencies and "ci(deps)" for CI tooling (no release). Labels are set here because
 # Dependabot PRs get a read-only token, so the PR check can't add them.
@@ -18,11 +20,18 @@ updates:
       include: scope
     labels: [typ:uklid, oblast:web]
 
+  # Version updates of the nginx runtime image only (pinned by digest). The node build stage doesn't ship in
+  # the image and takes its version from .nvmrc. A new nginx stable branch (1.32) is a manual PR; 1.31 is mainline.
   - package-ecosystem: docker
     directory: /docker
     schedule:
-      interval: quarterly
-    open-pull-requests-limit: 0
+      interval: monthly
+    open-pull-requests-limit: 2
+    allow:
+      - dependency-name: nginx
+    ignore:
+      - dependency-name: nginx
+        update-types: [version-update:semver-major, version-update:semver-minor]
     commit-message:
       prefix: chore
       include: scope
