@@ -2,7 +2,6 @@ import { isAxiosError } from "axios";
 import { useTranslation } from "react-i18next";
 
 import { LoadingSpinner } from "@repo/components";
-import { useParams } from "@tanstack/react-router";
 import { useVerifyEmail } from "@web/features/verifyEmail";
 import { AuthAlertBlock } from "@web/shared/ui/AuthAlertBlock/AuthAlertBlock";
 import { ButtonLink } from "@web/shared/ui/ButtonLink";
@@ -11,6 +10,10 @@ import type { ParseKeys } from "i18next";
 import type { ValidationErrorResponse } from "@web/shared/api/model/types/ValidationErrorResponse";
 
 type CommonKey = ParseKeys<"common">;
+
+interface VerifyEmailProps {
+  token: string;
+}
 
 const verifyEmailApiErrorKey = (error: unknown): CommonKey => {
   if (!isAxiosError<ValidationErrorResponse>(error))
@@ -39,10 +42,7 @@ const verifyEmailApiErrorKey = (error: unknown): CommonKey => {
   return "errors.verifyEmail.general";
 };
 
-const VerifyEmail = () => {
-  const { token } = useParams({
-    from: "/_verifyEmail/overeni-emailu/$token",
-  });
+const VerifyEmail = ({ token }: VerifyEmailProps) => {
   const { isPending, isError, error } = useVerifyEmail(token);
   const { t: tVerifyEmail } = useTranslation("verifyEmail");
   const { t: tCommon } = useTranslation("common");
