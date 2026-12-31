@@ -30,7 +30,9 @@ RUN { \
 
 RUN pnpm --filter web build:production
 
-FROM nginx:1.30-alpine AS runtime
+# Pinned by digest: Dependabot opens a monthly PR with the new digest (base image rebuilds), and its merge
+# makes a release. Moving to a new nginx stable branch (1.32) is a manual PR.
+FROM nginx:1.30-alpine@sha256:83cc137be6094da4a311e2882a048eb15d463ff06250f4c05dd611d27468bdce AS runtime
 
 # Alpine balicky v samotnem base image casem zastaravaji (i kdyz je tag
 # "1.30-alpine" fixni) - apk upgrade stahne aktualni bezpecnostni zalatky
