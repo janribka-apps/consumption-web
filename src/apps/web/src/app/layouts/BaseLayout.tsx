@@ -13,8 +13,6 @@ const BaseLayout = ({ children }: BaseLayoutProps) => {
         <div className="absolute bottom-[10%] right-[-5%] w-[30%] h-[30%] bg-accent-soft rounded-full blur-[100px] opacity-30" />
       </div>
       {children}
-      {/* Noise Texture Overlay */}
-      <div className="fixed inset-0 pointer-events-none opacity-[0.02] z-999 bg-[url('https://grainy-gradients.vercel.app/noise.svg')]" />
     </div>
   );
 };
