@@ -63,5 +63,8 @@ vygeneruje při startu z ConfigMapy `web-env` v gitops overlayi
   do pár minut nasadí. Každé nasazení je vidět v GitHubu v záložce **Deployments**
   (GitHub Environments). Záznam znamená "zapsáno do gitops", ne "běží" — GitHub na
   ArgoCD nedosáhne, stav ověříš v ArgoCD.
-- **Prod:** zatím neexistuje; volba `prod` přibude spolu s `overlays/prod/` v
-  `consumption-gitops`.
+- **Prod:** jen ručně (Actions → **Deploy** → prostředí `prod`, nebo
+  `gh workflow run deploy.yml -f environment=prod -f version=v0.1.13`). Běh čeká na schválení
+  v GitHub Environment `prod` (záložka Actions → běh → **Review deployments**) a spustit ho jde
+  jen z `main`. Zapíše tag do `apps/web/overlays/prod/kustomization.yaml` v `consumption-gitops`;
+  nasadí se, až bude prod server běžet.
