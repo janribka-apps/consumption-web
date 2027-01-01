@@ -29,7 +29,8 @@ only the fallback for local dev and tests. Do not add build args for values that
 
 ### Default behavior
 
-- Reuse the layout of the reference page [src/apps/web/src/pages/Home.tsx](src/apps/web/src/pages/Home.tsx); do not invent new patterns.
+- Reuse the layout of the reference page [src/apps/web/src/pages/Home.tsx](src/apps/web/src/pages/Home.tsx); do not invent new patterns
+  unless the task explicitly asks for one (see [ai/rules/visual-pattern.md](ai/rules/visual-pattern.md), New pattern).
 - When unsure, read existing code (e.g. `features/auth`) and follow the established patterns.
 - Do not duplicate existing logic. Prefer the simpler solution.
 
