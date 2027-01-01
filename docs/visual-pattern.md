@@ -1,5 +1,8 @@
 # UI Visual Pattern Rules (Strict)
 
+> The current rules are in [ai/rules/visual-pattern.md](../ai/rules/visual-pattern.md). Where this document differs, that
+> file wins, including its rules for new components and a new pattern.
+
 Prefer copying exact implementation from the reference page over interpreting these rules.
 
 This document defines binding rules for UI generation.  
