@@ -43,7 +43,7 @@
   },
   "verifyEmailRequestSuccess": {
     "heading": "Link sent successfully",
-    "info1": "We have just sent you an email with a confirmation link. If it doesn't arrive, check your spam or resend it.",
+    "info1": "We have just sent you an email with a confirmation link. It may take a few minutes to arrive. If it doesn't arrive, check your spam or resend it.",
     "info2": "To complete your registration, please open this email and click the verification link.",
     "backToLogin": "Back to login"
   },
