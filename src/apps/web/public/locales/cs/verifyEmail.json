@@ -38,7 +38,7 @@
   },
   "verifyEmailRequestSuccess": {
     "heading": "Odkaz byl úspěšně odeslán",
-    "info1": "Právě jsme vám odeslali e-mail s potvrzovacím odkazem. Pokud Vám nedorazí, zkontrolujte spam nebo si jej pošlete znovu.",
+    "info1": "Právě jsme vám odeslali e-mail s potvrzovacím odkazem. Doručení může trvat několik minut. Pokud Vám nedorazí, zkontrolujte spam nebo si jej pošlete znovu.",
     "info2": "Pro dokončení registrace prosíme otevřete tento e-mail a klikněte na odkaz pro ověření.",
     "backToLogin": "Zpět na přihlášení"
   },
